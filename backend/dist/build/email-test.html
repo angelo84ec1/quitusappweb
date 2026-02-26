@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🧪 Panel de Prueba - Email Quitus Rent a Car</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            max-width: 600px;
+            width: 100%;
+            padding: 40px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            font-size: 24px;
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            color: #666;
+            font-size: 14px;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 30px;
+            border-bottom: 2px solid #eee;
+        }
+
+        .tab-btn {
+            padding: 12px 20px;
+            border: none;
+            background: none;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+            color: #666;
+            border-bottom: 2px solid transparent;
+            transition: all 0.3s;
+        }
+
+        .tab-btn.active {
+            color: #667eea;
+            border-bottom-color: #667eea;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: #333;
+            font-size: 14px;
+        }
+
+        input,
+        textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-family: inherit;
+            font-size: 14px;
+            transition: border-color 0.3s;
+        }
+
+        input:focus,
+        textarea:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .btn {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 14px;
+            transition: all 0.3s;
+            width: 100%;
+        }
+
+        .btn:hover {
+            background: #5568d3;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .status-box {
+            background: #f5f7fa;
+            border: 1px solid #e0e6ed;
+            border-radius: 6px;
+            padding: 20px;
+            margin-bottom: 20px;
+            font-size: 14px;
+        }
+
+        .status-box.success {
+            background: #ecfdf5;
+            border-color: #a7f3d0;
+        }
+
+        .status-box.error {
+            background: #fef2f2;
+            border-color: #fecaca;
+        }
+
+        .status-box.loading {
+            background: #eff6ff;
+            border-color: #bfdbfe;
+        }
+
+        .status-icon {
+            font-size: 24px;
+            margin-right: 10px;
+        }
+
+        .response-box {
+            background: #1e1e1e;
+            color: #e0e0e0;
+            padding: 15px;
+            border-radius: 6px;
+            font-family: 'Monaco', 'Courier New', monospace;
+            font-size: 12px;
+            overflow-x: auto;
+            margin-top: 15px;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+
+        .instructions {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 15px;
+            border-radius: 4px;
+            margin-bottom: 20px;
+            font-size: 13px;
+            color: #856404;
+        }
+
+        .endpoint-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .endpoint-list li {
+            padding: 12px;
+            background: #f5f7fa;
+            margin-bottom: 10px;
+            border-radius: 6px;
+            font-size: 13px;
+            font-family: 'Monaco', 'Courier New', monospace;
+        }
+
+        .endpoint-list .method {
+            display: inline-block;
+            background: #667eea;
+            color: white;
+            padding: 2px 8px;
+            border-radius: 3px;
+            margin-right: 10px;
+            font-weight: bold;
+            font-size: 11px;
+        }
+
+        .spinner {
+            display: inline-block;
+            width: 16px;
+            height: 16px;
+            border: 2px solid #f3f3f3;
+            border-top: 2px solid #667eea;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-right: 8px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .copy-btn {
+            background: #e0e6ed;
+            color: #333;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 12px;
+            margin-left: 10px;
+            transition: all 0.3s;
+        }
+
+        .copy-btn:hover {
+            background: #d0d8e8;
+        }
+
+        .success-message {
+            color: #10b981;
+            font-weight: 600;
+        }
+
+        .error-message {
+            color: #ef4444;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🧪 Panel de Prueba de Email</h1>
+            <p>Quitus Rent a Car - Sistema de Notificaciones</p>
+        </div>
+
+        <div class="tabs">
+            <button class="tab-btn active" onclick="switchTab('contact')">📧 Formulario Contacto</button>
+            <button class="tab-btn" onclick="switchTab('test')">🔍 Email de Prueba</button>
+            <button class="tab-btn" onclick="switchTab('endpoints')">📡 Endpoints</button>
+            <button class="tab-btn" onclick="switchTab('status')">✅ Estado</button>
+        </div>
+
+        <!-- Tab 1: Contact Form -->
+        <div id="contact" class="tab-content active">
+            <div class="instructions">
+                ℹ️ Envía un formulario de contacto. Se enviarán dos correos: uno al administrador y otro de confirmación al usuario.
+            </div>
+
+            <form onsubmit="sendContactEmail(event)">
+                <div class="form-group">
+                    <label for="nombre">Nombre</label>
+                    <input type="text" id="nombre" placeholder="Ej: Juan Pérez" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" placeholder="tu-email@gmail.com" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="asunto">Asunto</label>
+                    <input type="text" id="asunto" placeholder="Ej: Consulta sobre disponibilidad" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="mensaje">Mensaje</label>
+                    <textarea id="mensaje" placeholder="Tu mensaje aquí..." required></textarea>
+                </div>
+
+                <button type="submit" class="btn">📧 Enviar Contacto</button>
+            </form>
+
+            <div id="contactResponse"></div>
+        </div>
+
+        <!-- Tab 2: Test Email -->
+        <div id="test" class="tab-content">
+            <div class="instructions">
+                ℹ️ Envía un email de prueba simple. Perfecto para verificar que el sistema funciona.
+            </div>
+
+            <form onsubmit="sendTestEmail(event)">
+                <div class="form-group">
+                    <label for="testEmail">Email Destino</label>
+                    <input type="email" id="testEmail" placeholder="tu-email@gmail.com" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="testSubject">Asunto</label>
+                    <input type="text" id="testSubject" placeholder="Asunto del email" value="Test de Email - Quitus" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="testMessage">Mensaje</label>
+                    <textarea id="testMessage" placeholder="Contenido del email..." required>Este es un email de prueba del sistema de notificaciones de Quitus Rent a Car.</textarea>
+                </div>
+
+                <button type="submit" class="btn">🚀 Enviar Email de Prueba</button>
+            </form>
+
+            <div id="testResponse"></div>
+        </div>
+
+        <!-- Tab 3: Endpoints -->
+        <div id="endpoints" class="tab-content">
+            <div class="instructions">
+                ℹ️ Endpoints disponibles para integración con tu aplicación.
+            </div>
+
+            <h3 style="margin-bottom: 15px; color: #333;">Endpoints de Email</h3>
+
+            <ul class="endpoint-list">
+                <li>
+                    <span class="method">POST</span>
+                    <code>/api/contacto/send-email</code>
+                    <button class="copy-btn" onclick="copyToClipboard('/api/contacto/send-email')">Copiar</button>
+                </li>
+                <li>
+                    <span class="method">POST</span>
+                    <code>/api/email-test/send</code>
+                    <button class="copy-btn" onclick="copyToClipboard('/api/email-test/send')">Copiar</button>
+                </li>
+                <li>
+                    <span class="method">GET</span>
+                    <code>/api/email-test/status</code>
+                    <button class="copy-btn" onclick="copyToClipboard('/api/email-test/status')">Copiar</button>
+                </li>
+            </ul>
+
+            <h3 style="margin-top: 30px; margin-bottom: 15px; color: #333;">Ejemplo cURL</h3>
+            <div class="response-box" id="curlExample"></div>
+
+            <button class="btn" style="margin-top: 15px;" onclick="copyCurl()">📋 Copiar cURL</button>
+        </div>
+
+        <!-- Tab 4: Status -->
+        <div id="status" class="tab-content">
+            <button class="btn" onclick="checkStatus()">🔄 Verificar Estado</button>
+            <div id="statusResponse" style="margin-top: 20px;"></div>
+        </div>
+    </div>
+
+    <script>
+        const API_BASE = 'http://localhost:1337';
+
+        function switchTab(tabName) {
+            // Hide all tabs
+            document.querySelectorAll('.tab-content').forEach(tab => {
+                tab.classList.remove('active');
+            });
+
+            // Remove active class from all buttons
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+
+            // Show selected tab
+            document.getElementById(tabName).classList.add('active');
+
+            // Add active class to clicked button
+            event.target.classList.add('active');
+
+            // Initialize content
+            if (tabName === 'endpoints') {
+                initEndpoints();
+            }
+        }
+
+        async function sendContactEmail(e) {
+            e.preventDefault();
+
+            const data = {
+                nombre: document.getElementById('nombre').value,
+                email: document.getElementById('email').value,
+                asunto: document.getElementById('asunto').value,
+                mensaje: document.getElementById('mensaje').value,
+            };
+
+            await sendRequest('/api/contacto/send-email', data, 'contactResponse');
+        }
+
+        async function sendTestEmail(e) {
+            e.preventDefault();
+
+            const data = {
+                to: document.getElementById('testEmail').value,
+                subject: document.getElementById('testSubject').value,
+                message: document.getElementById('testMessage').value,
+            };
+
+            await sendRequest('/api/email-test/send', data, 'testResponse');
+        }
+
+        async function sendRequest(endpoint, data, responseElementId) {
+            const responseEl = document.getElementById(responseElementId);
+            responseEl.innerHTML = '<div class="status-box loading"><span class="spinner"></span>Enviando...</div>';
+
+            try {
+                const response = await fetch(`${API_BASE}${endpoint}`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(data),
+                });
+
+                const result = await response.json();
+
+                if (result.success) {
+                    responseEl.innerHTML = `
+                        <div class="status-box success">
+                            <span class="status-icon">✅</span>
+                            <div>
+                                <div class="success-message">¡Email enviado exitosamente!</div>
+                                <div style="margin-top: 8px; font-size: 12px;">
+                                    Message ID: <code>${result.messageId}</code>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                } else {
+                    responseEl.innerHTML = `
+                        <div class="status-box error">
+                            <span class="status-icon">❌</span>
+                            <div>
+                                <div class="error-message">Error al enviar</div>
+                                <div style="margin-top: 8px; font-size: 12px;">${result.error}</div>
+                            </div>
+                        </div>
+                    `;
+                }
+
+                // Show JSON response
+                responseEl.innerHTML += `
+                    <div class="response-box">${JSON.stringify(result, null, 2)}</div>
+                `;
+            } catch (error) {
+                responseEl.innerHTML = `
+                    <div class="status-box error">
+                        <span class="status-icon">⚠️</span>
+                        <div>
+                            <div class="error-message">Error de conexión</div>
+                            <div style="margin-top: 8px; font-size: 12px;">${error.message}</div>
+                        </div>
+                    </div>
+                `;
+            }
+        }
+
+        async function checkStatus() {
+            const responseEl = document.getElementById('statusResponse');
+            responseEl.innerHTML = '<div class="status-box loading"><span class="spinner"></span>Verificando estado...</div>';
+
+            try {
+                const response = await fetch(`${API_BASE}/api/email-test/status`);
+                const result = await response.json();
+
+                const statusColor = result.awsConfigured ? 'success' : 'error';
+                responseEl.innerHTML = `
+                    <div class="status-box ${statusColor}">
+                        <div><strong>Estado del Servicio:</strong> ${result.status}</div>
+                        <div>AWS Configurado: ${result.awsConfigured ? '✅ Sí' : '❌ No'}</div>
+                        <div>Email: ${result.details.fromEmail}</div>
+                        <div>Región: ${result.details.region}</div>
+                    </div>
+                    <div class="response-box">${JSON.stringify(result, null, 2)}</div>
+                `;
+            } catch (error) {
+                responseEl.innerHTML = `
+                    <div class="status-box error">
+                        <span class="status-icon">❌</span>
+                        <div>No se puede conectar con el servidor</div>
+                    </div>
+                `;
+            }
+        }
+
+        function initEndpoints() {
+            const curlCmd = `curl -X POST http://localhost:1337/api/contacto/send-email \\
+  -H "Content-Type: application/json" \\
+  -d '{
+    "nombre": "Juan Pérez",
+    "email": "tu-email@gmail.com",
+    "asunto": "Consulta sobre disponibilidad",
+    "mensaje": "Mensaje aquí..."
+  }'`;
+
+            document.getElementById('curlExample').textContent = curlCmd;
+        }
+
+        function copyToClipboard(text) {
+            navigator.clipboard.writeText(text);
+            alert('✅ Copiado: ' + text);
+        }
+
+        function copyCurl() {
+            const curlCmd = `curl -X POST http://localhost:1337/api/contacto/send-email \\
+  -H "Content-Type: application/json" \\
+  -d '{
+    "nombre": "Juan Pérez",
+    "email": "tu-email@gmail.com",
+    "asunto": "Consulta sobre disponibilidad",
+    "mensaje": "Mensaje aquí..."
+  }'`;
+
+            navigator.clipboard.writeText(curlCmd);
+            alert('✅ Comando cURL copiado');
+        }
+
+        // Initialize on load
+        window.addEventListener('load', () => {
+            initEndpoints();
+        });
+    </script>
+</body>
+</html>

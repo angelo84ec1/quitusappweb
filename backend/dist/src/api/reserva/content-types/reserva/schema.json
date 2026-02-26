@@ -1,0 +1,68 @@
+{
+    "kind": "collectionType",
+    "collectionName": "reservas",
+    "info": {
+        "singularName": "reserva",
+        "pluralName": "reservas",
+        "displayName": "Reserva",
+        "description": "Sistema de reservas de vehículos"
+    },
+    "options": {
+        "draftAndPublish": false
+    },
+    "attributes": {
+        "numeroReserva": {
+            "type": "string",
+            "required": true,
+            "unique": true
+        },
+        "usuario": {
+            "type": "relation",
+            "relation": "manyToOne",
+            "target": "api::usuario.usuario"
+        },
+        "vehiculo": {
+            "type": "relation",
+            "relation": "manyToOne",
+            "target": "api::vehiculo.vehiculo"
+        },
+        "placa": {
+            "type": "string"
+        },
+        "desde": {
+            "type": "date",
+            "required": true
+        },
+        "hasta": {
+            "type": "date",
+            "required": true
+        },
+        "dias": {
+            "type": "integer"
+        },
+        "total": {
+            "type": "decimal",
+            "precision": 10,
+            "scale": 2
+        },
+        "estado": {
+            "type": "enumeration",
+            "enum": ["Pendiente", "Confirmada", "Completada", "Cancelada"],
+            "default": "Pendiente"
+        },
+        "lugarRetiro": {
+            "type": "string"
+        },
+        "lugarDevolucion": {
+            "type": "string"
+        },
+        "notas": {
+            "type": "text"
+        },
+        "pago": {
+            "type": "relation",
+            "relation": "oneToOne",
+            "target": "api::pago.pago"
+        }
+    }
+}

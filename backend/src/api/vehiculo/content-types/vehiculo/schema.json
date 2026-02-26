@@ -1,0 +1,139 @@
+{
+  "kind": "collectionType",
+  "collectionName": "vehiculos",
+  "info": {
+    "singularName": "vehiculo",
+    "pluralName": "vehiculos",
+    "displayName": "Vehículo",
+    "description": "Catálogo de vehículos disponibles para renta"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "attributes": {
+    "marca": {
+      "type": "string",
+      "required": true
+    },
+    "modelo": {
+      "type": "string",
+      "required": true
+    },
+    "ano": {
+      "type": "integer",
+      "required": true
+    },
+    "precio_dia": {
+      "type": "decimal",
+      "required": true,
+      "precision": 10,
+      "scale": 2
+    },
+    "precio_1_4_dias": {
+      "type": "decimal",
+      "precision": 10,
+      "scale": 2
+    },
+    "precio_5_8_dias": {
+      "type": "decimal",
+      "precision": 10,
+      "scale": 2
+    },
+    "precio_9_14_dias": {
+      "type": "decimal",
+      "precision": 10,
+      "scale": 2
+    },
+    "precio_15_21_dias": {
+      "type": "decimal",
+      "precision": 10,
+      "scale": 2
+    },
+    "precio_22_27_dias": {
+      "type": "decimal",
+      "precision": 10,
+      "scale": 2
+    },
+    "precio_28_mas_dias": {
+      "type": "decimal",
+      "precision": 10,
+      "scale": 2
+    },
+    "categoria": {
+      "type": "enumeration",
+      "enum": ["ECONOMICOS", "SEDANES", "SUV", "LUJO", "PASAJEROS_7", "VANS", "CAMIONETAS"],
+      "default": "ECONOMICOS"
+    },
+    "grupo": {
+      "type": "string"
+    },
+    "tipo_combustible": {
+      "type": "enumeration",
+      "enum": ["Gasolina", "Diesel", "Híbrido", "Eléctrico"],
+      "default": "Gasolina"
+    },
+    "capacidad_pasajeros": {
+      "type": "integer",
+      "required": true,
+      "default": 5
+    },
+    "transmision": {
+      "type": "enumeration",
+      "enum": ["Manual", "Automática"],
+      "default": "Automática"
+    },
+    "aire_acondicionado": {
+      "type": "boolean",
+      "default": true
+    },
+    "bluetooth": {
+      "type": "boolean",
+      "default": false
+    },
+    "gps": {
+      "type": "boolean",
+      "default": false
+    },
+    "isofix": {
+      "type": "boolean",
+      "default": false
+    },
+    "disponible": {
+      "type": "boolean",
+      "default": true
+    },
+    "estado": {
+      "type": "enumeration",
+      "enum": ["Disponible", "En Renta", "Mantenimiento", "Inactivo"],
+      "default": "Disponible"
+    },
+    "placa": {
+      "type": "string",
+      "unique": true
+    },
+    "color": {
+      "type": "string"
+    },
+    "kilometraje": {
+      "type": "integer"
+    },
+    "maletas": {
+      "type": "integer",
+      "default": 2
+    },
+    "garantia": {
+      "type": "decimal",
+      "precision": 10,
+      "scale": 2,
+      "default": 0
+    },
+    "imagen": {
+      "type": "media"
+    },
+    "reservas": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::reserva.reserva"
+    }
+  }
+}

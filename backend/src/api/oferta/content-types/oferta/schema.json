@@ -1,0 +1,60 @@
+{
+  "kind": "collectionType",
+  "collectionName": "ofertas",
+  "info": {
+    "singularName": "oferta",
+    "pluralName": "ofertas",
+    "displayName": "Oferta",
+    "description": "Ofertas y promociones disponibles"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "attributes": {
+    "titulo": {
+      "type": "string",
+      "required": true
+    },
+    "descripcion": {
+      "type": "text"
+    },
+    "tipo_descuento": {
+      "type": "enumeration",
+      "enum": ["Porcentaje", "Monto fijo"],
+      "default": "Porcentaje"
+    },
+    "porcentaje_descuento": {
+      "type": "integer",
+      "min": 0,
+      "max": 100
+    },
+    "monto_descuento": {
+      "type": "decimal",
+      "precision": 10,
+      "scale": 2
+    },
+    "codigo_promocional": {
+      "type": "string",
+      "unique": true
+    },
+    "activa": {
+      "type": "boolean",
+      "default": true
+    },
+    "minimo_dias": {
+      "type": "integer",
+      "default": 1
+    },
+    "fecha_inicio": {
+      "type": "date",
+      "required": true
+    },
+    "fecha_fin": {
+      "type": "date",
+      "required": true
+    },
+    "imagen": {
+      "type": "media"
+    }
+  }
+}

@@ -1,0 +1,80 @@
+{
+    "kind": "collectionType",
+    "collectionName": "usuarios",
+    "info": {
+        "singularName": "usuario",
+        "pluralName": "usuarios",
+        "displayName": "Usuario",
+        "description": "Sistema de usuarios para Quitus - Rent a Car"
+    },
+    "options": {
+        "draftAndPublish": false
+    },
+    "attributes": {
+        "nombre": {
+            "type": "string",
+            "required": true,
+            "maxLength": 100
+        },
+        "apellido": {
+            "type": "string",
+            "required": true,
+            "maxLength": 100
+        },
+        "email": {
+            "type": "email",
+            "required": true,
+            "unique": true
+        },
+        "telefono": {
+            "type": "string"
+        },
+        "codigo_pais": {
+            "type": "string",
+            "default": "+1"
+        },
+        "tipo_documento": {
+            "type": "enumeration",
+            "enum": ["Cédula", "Pasaporte", "RUC"],
+            "default": "Cédula"
+        },
+        "numero_documento": {
+            "type": "string",
+            "required": true,
+            "unique": true
+        },
+        "numero_vuelo": {
+            "type": "string"
+        },
+        "password": {
+            "type": "password"
+        },
+        "aceptaTerminos": {
+            "type": "boolean",
+            "default": false
+        },
+        "aceptaPrivacidad": {
+            "type": "boolean",
+            "default": false
+        },
+        "es_administrador": {
+            "type": "boolean",
+            "default": false
+        },
+        "reservas": {
+            "type": "relation",
+            "relation": "oneToMany",
+            "target": "api::reserva.reserva"
+        },
+        "contactos": {
+            "type": "relation",
+            "relation": "oneToMany",
+            "target": "api::contacto.contacto"
+        },
+        "pagos": {
+            "type": "relation",
+            "relation": "oneToMany",
+            "target": "api::pago.pago"
+        }
+    }
+}

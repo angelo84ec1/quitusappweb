@@ -1,0 +1,52 @@
+{
+  "kind": "collectionType",
+  "collectionName": "pagos",
+  "info": {
+    "singularName": "pago",
+    "pluralName": "pagos",
+    "displayName": "Pago",
+    "description": "Sistema de pagos de reservas"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "attributes": {
+    "numero_pago": {
+      "type": "string",
+      "required": true,
+      "unique": true
+    },
+    "reserva": {
+      "type": "relation",
+      "relation": "oneToOne",
+      "target": "api::reserva.reserva"
+    },
+    "usuario": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::usuario.usuario"
+    },
+    "monto": {
+      "type": "decimal",
+      "required": true,
+      "precision": 10,
+      "scale": 2
+    },
+    "metodo_pago": {
+      "type": "enumeration",
+      "enum": ["Tarjeta de Crédito", "Tarjeta de Débito", "Transferencia Bancaria", "PayPal", "Otro"],
+      "default": "Tarjeta de Crédito"
+    },
+    "estado": {
+      "type": "enumeration",
+      "enum": ["Pendiente", "Confirmado", "Fallido", "Reembolsado"],
+      "default": "Pendiente"
+    },
+    "fecha_pago": {
+      "type": "datetime"
+    },
+    "referencia": {
+      "type": "string"
+    }
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "kind": "collectionType",
+  "collectionName": "blogs",
+  "info": {
+    "singularName": "blog",
+    "pluralName": "blogs",
+    "displayName": "Blog",
+    "description": "Artículos del blog de Quitus"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "attributes": {
+    "titulo": {
+      "type": "string",
+      "required": true
+    },
+    "slug": {
+      "type": "uid",
+      "targetField": "titulo"
+    },
+    "extracto": {
+      "type": "text"
+    },
+    "contenido": {
+      "type": "richtext"
+    },
+    "autor": {
+      "type": "string"
+    },
+    "categoria": {
+      "type": "enumeration",
+      "enum": ["Consejos", "Destinos", "Mantenimiento", "Novedades", "Otro"],
+      "default": "Novedades"
+    },
+    "fecha_publicacion": {
+      "type": "date"
+    },
+    "visualizaciones": {
+      "type": "integer",
+      "default": 0
+    },
+    "imagen": {
+      "type": "media"
+    },
+    "activo": {
+      "type": "boolean",
+      "default": true
+    }
+  }
+}

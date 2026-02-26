@@ -1,0 +1,58 @@
+{
+    "kind": "collectionType",
+    "collectionName": "contactos",
+    "info": {
+        "singularName": "contacto",
+        "pluralName": "contactos",
+        "displayName": "Contacto",
+        "description": "Mensajes de contacto de usuarios"
+    },
+    "options": {
+        "draftAndPublish": false
+    },
+    "attributes": {
+        "nombre": {
+            "type": "string"
+        },
+        "email": {
+            "type": "email"
+        },
+        "telefono": {
+            "type": "string"
+        },
+        "asunto": {
+            "type": "enumeration",
+            "enum": ["Consulta General", "Problemas con Reserva", "Soporte Técnico", "Sugerencias", "Reclamo", "Asociación Empresarial"],
+            "default": "Consulta General"
+        },
+        "mensaje": {
+            "type": "text"
+        },
+        "aceptaPrivacidad": {
+            "type": "boolean",
+            "default": false
+        },
+        "fecha_creacion": {
+            "type": "datetime"
+        },
+        "leido": {
+            "type": "boolean",
+            "default": false
+        },
+        "usuario": {
+            "type": "relation",
+            "relation": "manyToOne",
+            "target": "api::usuario.usuario"
+        },
+        "numero_whatsapp": {
+            "type": "string"
+        },
+        "whatsapp": {
+            "type": "boolean",
+            "default": false
+        },
+        "nombre_completo": {
+            "type": "string"
+        }
+    }
+}

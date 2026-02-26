@@ -1,0 +1,13 @@
+{
+  "type": "service_account",
+  "project_id": "quitus-487217",
+  "private_key_id": "7d1deb6d3bcb3b5d06c34bd28f296f8c72a3b69e",
+  "private_key": "-----BEGIN PRIVATE KEY-----\nMIIEvAIBADANBgkqhkiG9w0BAQEFAASCBKYwggSiAgEAAoIBAQDZeWIf+E/zaJT5\nvQXKzaqmBI3bFY6xxvu1CEvM6zrD12k2taNkXotJCzzkggmSOJ+RYQK+FgNH0hJT\niDSKRpOV/OHtqG9qgnxwuw9JjCV0o4cYv66pX1Gb3FE7rKvzqx1yNhpldX8rDeoj\nzi0/2GyCPxKgRNdaPU8AC25FMFuw1B0eKhDRwu49iAcgLhhXPb712Fy3cEhwF3sN\nZ4wX9AsIewz5LTPQiAeTNcM9gu7YqdvhBJJg5zHUhVbsfd6FBBB3ujChKZHCZ9NP\nRkFKgh5a/FmQRs5z39sFuSyulTIM/PkL+LrHdzJvDEz6uHpwez36pWEujU05epn5\naj84P2bvAgMBAAECggEAG9iKg2xwlEquVKHq5XJbKOHJZiWG/WVsolv7FLSD9EKX\nQr2UO8xNSl+JfvrVjeb5K4y/5KX96orP9OkqTRBHYnucVCluhrVJiMey5+htfVdY\n+4bDrwU49luJ/TmZVNxyq0aZL6eRTmp8MfR638Nu9WhtEp9t8ayK+ob8KhjMjMIH\nwC8py8sNCeW3L1DFcqyJidDt3StbKfUsl90efYeNkSdfG+w9hUMHeXpkPaeG3+HK\nAxaqqyzTT1JIEaMeX2a3SAa18M2CN+tfPqE7JVYhO6E2HNpKb3WohDUgwIh8U3sc\nvy8sOMpGsnruwpWmIXUYAaD3NFdRJbwl8hNwIPBMBQKBgQDvU/vc7y3yVGdut9UD\nkctgj+4wklvUCxYW8PTZ3k+DnhAHXhxgP5kmElE53MZtfF4U7lzPWSdHsHmvnhxm\nUeQLClvoOnKUTCFksZ/5JelcFtZuLESAnrqJdePW8/A2mr13IZtV9+Tn7tD84Z4b\nP87lBezSziJj6VrvvGtbq+ZsqwKBgQDon6voWda3dFLC/pi54I1/kFIPCcENrtZj\nyiYVCHLgMz93DXD4ne14aAx+hBX7TM8FkT2mgtC5dlnM/CDDhWJ5qr+teICA+urE\nxIgSR9q+Vo+SxASFstpdDUYiztFQMieVP3d67fjHpfcH3z/IPOo7bv57wgogydpk\nqPqck8smzQKBgHpPTHdz0OJ4mkeuMXHaj7qwtAUkt0NdyxM8X5X8lFxqajyprwzN\nU+JuGA7fMpV/qsE9tDbPlFCB8x56Sn9MOKQfziqXvDjn02UXle8JngJPNZUmkHe/\nJwvbMO6IymnNmSiKB03fG6Agn7OtRlUcvgqzhX2SlWbEOpIslB1Mc71zAoGAAytx\nzzeyKkvGeOu5Lwc1RmC0DYpnfAU+3Js7i5vS3OU13yxqtqiIPNTGHs8z8XmpdHz3\nJxavO2e2b4mb9K4Tmm7OL9HthlRk8ItxAzbBb0iEqk5LdXrraMsugnjo9zvHuEvm\nF+G4Oxgy1oOfPd4+ntKzWwJY2vuFI0v+JjYJVZ0CgYBtMKHU2HERQ0reZ2+rPECM\ndOFVwyhqw8bpOpx7KNa4Glq/GKg9vfMrxAqsEuusO9jljtiHoaM6YJgDUCwvJ17D\nEWjdTjNHbNMRT2ccIqE0OXikrHnhy6SyCbYeyM5np9KDjGQxc4qNzJOOZ/33xKNv\n0671tUflxk8o3tJVgovz6Q==\n-----END PRIVATE KEY-----\n",
+  "client_email": "quitus-service-quitus-487217-i@quitus-487217.iam.gserviceaccount.com",
+  "client_id": "110332549487406505875",
+  "auth_uri": "https://accounts.google.com/o/oauth2/auth",
+  "token_uri": "https://oauth2.googleapis.com/token",
+  "auth_provider_x509_cert_url": "https://www.googleapis.com/oauth2/v1/certs",
+  "client_x509_cert_url": "https://www.googleapis.com/robot/v1/metadata/x509/quitus-service-quitus-487217-i%40quitus-487217.iam.gserviceaccount.com",
+  "universe_domain": "googleapis.com"
+}

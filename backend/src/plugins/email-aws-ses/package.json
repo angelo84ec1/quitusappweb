@@ -1,0 +1,10 @@
+{
+  "name": "email-aws-ses",
+  "version": "0.0.1",
+  "description": "AWS SES Email provider for Strapi",
+  "strapi": {
+    "name": "email-aws-ses",
+    "description": "Email provider using AWS SES",
+    "kind": "plugin"
+  }
+}
